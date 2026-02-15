@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>План изучения Сократа</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            color: #2d3748;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+            background: #f7fafc;
+        }
+
+        .checklist-item:hover {
+            background: #edf2f7;
+            transform: translateX(5px);
+        }
+
+        .checklist-item.checked {
+            background: #e6fffa;
+            opacity: 0.7;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            margin-right: 15px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .checklist-item.checked .checkbox {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        .checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .checklist-item.checked .checkbox::after {
+            display: block;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .item-description {
+            color: #718096;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .reset-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+
+        .reset-button:hover {
+            transform: scale(1.05);
+        }
+
+        .reset-button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 План изучения Сократа</h1>
+        <p class="subtitle">Отмечайте прочитанные материалы</p>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill">0%</div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Первоочерёдное чтение (Платон)</h2>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Апология Сократа</div>
+                    <div class="item-description">Защитительная речь на суде — обязательна для начала, показывает личность и принципы Сократа</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Критон</div>
+                    <div class="item-description">О гражданском долге и уважении к законам, даже несправедливым</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Евтифрон</div>
+                    <div class="item-description">О благочестии — отличный пример сократовского метода вопросов</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Лахет</div>
+                    <div class="item-description">О природе мужества и добродетели</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Хармид</div>
+                    <div class="item-description">О благоразумии и самопознании</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Дополнительные диалоги Платона</h2>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Протагор</div>
+                    <div class="item-description">Сократ спорит с софистом о природе добродетели</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Горгий</div>
+                    <div class="item-description">О риторике, справедливости и истинной власти</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Федон</div>
+                    <div class="item-description">Последний день Сократа, беседа о бессмертии души</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Альтернативные источники</h2>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Ксенофонт — Воспоминания о Сократе</div>
+                    <div class="item-description">Более практичный и приземлённый портрет Сократа</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Ксенофонт — Апология Сократа</div>
+                    <div class="item-description">Альтернативная версия защитительной речи</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Аристофан — Облака</div>
+                    <div class="item-description">Сатирическая комедия — как современники видели Сократа</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Современные исследования</h2>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Изучить сократовский метод (элéнхос)</div>
+                    <div class="item-description">Диалектика через вопросы, выявление противоречий, майевтика</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Разобраться в «сократическом вопросе»</div>
+                    <div class="item-description">Проблема достоверности источников о Сократе</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleItem(this)">
+                <div class="checkbox"></div>
+                <div class="item-content">
+                    <div class="item-title">Прочитать современный анализ философии Сократа</div>
+                    <div class="item-description">Академические работы о его этике, эпистемологии и влиянии</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="reset-button" onclick="resetAll()">Сбросить все галочки</button>
+    </div>
+
+    <script>
+        // Load saved state from localStorage
+        window.addEventListener('DOMContentLoaded', () => {
+            const items = document.querySelectorAll('.checklist-item');
+            items.forEach((item, index) => {
+                const isChecked = localStorage.getItem(`item-${index}`) === 'true';
+                if (isChecked) {
+                    item.classList.add('checked');
+                }
+            });
+            updateProgress();
+        });
+
+        function toggleItem(element) {
+            element.classList.toggle('checked');
+            
+            // Save state to localStorage
+            const items = Array.from(document.querySelectorAll('.checklist-item'));
+            const index = items.indexOf(element);
+            localStorage.setItem(`item-${index}`, element.classList.contains('checked'));
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const items = document.querySelectorAll('.checklist-item');
+            const checkedItems = document.querySelectorAll('.checklist-item.checked');
+            const percentage = Math.round((checkedItems.length / items.length) * 100);
+            
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = percentage + '%';
+            progressFill.textContent = percentage + '%';
+        }
+
+        function resetAll() {
+            if (confirm('Вы уверены, что хотите сбросить все галочки?')) {
+                const items = document.querySelectorAll('.checklist-item');
+                items.forEach((item, index) => {
+                    item.classList.remove('checked');
+                    localStorage.removeItem(`item-${index}`);
+                });
+                updateProgress();
+            }
+        }
+    </script>
+</body>
+</html>
